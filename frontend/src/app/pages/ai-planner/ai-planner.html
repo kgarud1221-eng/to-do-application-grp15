@@ -1,0 +1,271 @@
+
+<div class="planner-container">
+
+  <!-- HEADER -->
+  <header class="planner-header">
+    <a routerLink="/dashboard" class="back-link">
+      ← Dashboard
+    </a>
+
+    <div class="header-content">
+      <div>
+        <span class="eyebrow">SMART PRODUCTIVITY</span>
+        <h1>AI Daily Planner</h1>
+        <p>Your day, organized intelligently.</p>
+      </div>
+
+      <div class="header-icon">🤖</div>
+    </div>
+  </header>
+
+  <!-- AVAILABLE TIME -->
+  <section class="planner-card">
+
+    <div class="section-heading">
+      <div class="section-icon">⏰</div>
+      <div>
+        <h2>Plan Your Day</h2>
+        <p>Choose your available working hours.</p>
+      </div>
+    </div>
+
+    <div class="time-inputs">
+
+      <div class="input-group">
+        <label for="startTime">START TIME</label>
+        <input
+          type="time"
+          id="startTime"
+          [(ngModel)]="startTime">
+      </div>
+
+      <div class="input-group">
+        <label for="endTime">END TIME</label>
+        <input
+          type="time"
+          id="endTime"
+          [(ngModel)]="endTime">
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="generate-btn"
+      (click)="generatePlan()"
+      [disabled]="isLoading">
+
+      <span>{{ isLoading ? '⏳' : '✨' }}</span>
+      {{ isLoading ? 'Generating Your Plan...' : 'Generate My Daily Plan' }}
+
+    </button>
+
+    <p *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </p>
+
+  </section>
+
+  <!-- LOADING -->
+  <section class="loading-card" *ngIf="isLoading">
+
+    <div class="loader"></div>
+
+    <h2>AI is preparing your schedule</h2>
+
+    <p>Analyzing your tasks and organizing your day...</p>
+
+  </section>
+
+  <!-- DAILY PLAN -->
+  <section class="result-section" *ngIf="dailyPlan">
+
+    <!-- PLAN HEADER -->
+    <div class="result-header">
+
+      <div>
+        <span class="eyebrow">YOUR PERSONAL SCHEDULE</span>
+        <h2>Today's Plan</h2>
+        <p>Here is your AI-generated daily schedule.</p>
+      </div>
+
+      <div class="ai-badge">
+        ✨ AI Generated
+      </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon purple">📋</div>
+        <div>
+          <h3>{{ dailyPlan.plan.length }}</h3>
+          <p>Total Tasks</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon blue">🕒</div>
+        <div>
+          <h3>{{ startTime }}</h3>
+          <p>Start Time</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">🏁</div>
+        <div>
+          <h3>{{ endTime }}</h3>
+          <p>End Time</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- AI SUMMARY -->
+    <div class="summary-box" *ngIf="dailyPlan.summary">
+
+      <div class="summary-heading">
+        <span>✨</span>
+        <h3>AI Daily Insight</h3>
+      </div>
+
+      <p>{{ dailyPlan.summary }}</p>
+
+    </div>
+
+    <!-- TASK TIMELINE -->
+    <div class="schedule-heading">
+      <div>
+        <h2>📅 Your Schedule</h2>
+        <p>Stay focused and make every hour count.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div
+        class="timeline-item"
+        *ngFor="let item of dailyPlan.plan; let i = index">
+
+        <div class="timeline-marker">
+          <div class="marker-number">
+            {{ i + 1 }}
+          </div>
+          <div
+            class="timeline-line"
+            *ngIf="i !== dailyPlan.plan.length - 1">
+          </div>
+        </div>
+
+        <div class="task-card">
+
+          <div class="task-top">
+
+            <span class="task-label">
+              TASK {{ i + 1 }}
+            </span>
+
+            <span class="duration-badge">
+              ⏱ {{ item.duration }} min
+            </span>
+
+          </div>
+
+          <h3>{{ item.title }}</h3>
+
+          <div class="task-time">
+            <span>🕒</span>
+            <strong>{{ item.startTime }}</strong>
+            <span class="time-arrow">→</span>
+            <strong>{{ item.endTime }}</strong>
+          </div>
+
+          <div class="task-reason" *ngIf="item.reason">
+            💡 {{ item.reason }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY PLAN -->
+    <div
+      class="empty-state"
+      *ngIf="dailyPlan.plan.length === 0">
+
+      <div>📭</div>
+      <h3>No Tasks Available</h3>
+      <p>There are no tasks in your generated schedule.</p>
+
+    </div>
+
+    <!-- REGENERATE -->
+    <button
+      type="button"
+      class="regenerate-btn"
+      (click)="generatePlan()"
+      [disabled]="isLoading">
+
+      🔄 Regenerate My Plan
+
+    </button>
+
+  </section>
+
+  <!-- INITIAL STATE -->
+  <section
+    class="empty-planner"
+    *ngIf="!dailyPlan && !isLoading">
+
+    <div class="empty-icon">📅</div>
+
+    <h2>Your day starts here!</h2>
+
+    <p>
+      Generate your personalized schedule and let AI
+      organize your pending tasks.
+    </p>
+
+  </section>
+
+  <!-- INFORMATION -->
+  <section class="planner-info">
+
+    <h2>How AI Planner Works</h2>
+
+    <div class="info-grid">
+
+      <div class="info-item">
+        <span>🧠</span>
+        <div>
+          <h3>Smart Analysis</h3>
+          <p>AI analyzes your pending tasks and priorities.</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span>📅</span>
+        <div>
+          <h3>Smart Scheduling</h3>
+          <p>Your tasks are organized into a daily schedule.</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span>⚡</span>
+        <div>
+          <h3>Better Productivity</h3>
+          <p>Make better use of your available time.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
