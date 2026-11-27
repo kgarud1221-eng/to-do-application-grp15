@@ -13,6 +13,7 @@ app.use(express.json());
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const taskRoutes = require('./routes/taskRoutes');
+const plannerRoutes = require('./routes/plannerRoutes');
 
 // Authentication Routes
 app.use('/api/auth', authRoutes);
@@ -22,6 +23,9 @@ app.use('/api/admin', adminRoutes);
 
 // Task CRUD Routes
 app.use('/api/tasks', taskRoutes);
+
+// AI Planner Routes
+app.use('/api/planner', plannerRoutes);
 
 // Home Route
 app.get('/', (req, res) => {
