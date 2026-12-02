@@ -5,6 +5,7 @@ require('dotenv').config();
 
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const commentRoutes = require('./routes/commentRoutes');
 
 const app = express();
 
@@ -16,6 +17,9 @@ app.use('/api/auth', authRoutes);
 
 // Admin routes
 app.use('/api/admin', adminRoutes);
+
+// Comment routes
+app.use('/api/comments', commentRoutes);
 
 app.get('/', (req, res) => {
     res.send('To-Do Application Backend is running!');
